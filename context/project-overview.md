@@ -2,9 +2,13 @@
 
 ## Overview
 
-**Stator Designer** is a local-first 2D engineering drawing, winding planning, and A4 printing web application for electric motor and water-pump rewinding technicians. It helps technicians, workshop apprentices, and engineers design parametric stator laminations in 2D, inspect and select individual stator slots, draw and color-code slot-to-slot winding wire connections, organize connections into winding groups, and print accurate stator diagrams on A4 paper for manual winding study or bench work.
+**Stator Designer** is an **open-source (MIT) local-first 2D engineering drawing, bobinage wiring study, winding planning, and A4 printing application** for electric motor and water-pump rewinding technicians, apprentices, and students. It helps users study motor *bobinage* (rewinding) wiring diagrams, design parametric stator laminations in 2D, inspect and select individual stator slots, draw and color-code slot-to-slot winding wire connections, organize connections into winding groups, and print accurate stator diagrams on A4 paper for manual winding study or bench work.
 
-This is a precision 2D engineering learning and drawing tool—not a 3D CAD suite. It runs entirely locally on the user's computer without cloud hosting, user accounts, or external databases.
+This is a precision 2D engineering learning and drawing tool—not a 3D CAD suite. It runs **100% locally** across **Web, Desktop (Electron), and Android (Capacitor)** with **zero external servers**, no cloud hosting, no user accounts, and no telemetry.
+
+## Upcoming Next Update (Roadmap)
+
+- **Local Stator & Water-Pump Wiring Database**: The next planned update will ship a **locally-bundled offline database of different motor stators and water-pump (*pompe à eau*) winding specifications** (slot counts, physical dimensions, pole/phase layouts, and reference wiring schemes) so technicians and learners can load, inspect, and study real-world stator and water-pump bobinage templates completely locally with **no external servers**.
 
 ## Goals
 
@@ -59,7 +63,8 @@ This is a precision 2D engineering learning and drawing tool—not a 3D CAD suit
 ## Scope
 
 ### In Scope
-- 2D parametric stator drawing, interactive slot selection, wire connections, winding groups, measurement tool, SVG/PNG/JSON export, customizable A4 Print Preview, IndexedDB storage, local Node.js sync API, and local MCP server.
+- Open-source (MIT) 2D parametric stator drawing, interactive slot selection, bobinage wire connections, winding groups, measurement tool, SVG/PNG/JSON/PDF export, customizable A4 Print Preview, local IndexedDB storage, Web SPA, Desktop App (Electron), Android App (Capacitor), optional local Node.js loopback sync API, and local MCP server.
+- Upcoming local offline catalog/database of motor stators and water-pump wiring presets (next update).
 
 ### Out of Scope
 - 3D CAD modeling, finite-element magnetic/thermal simulation, user accounts, cloud storage, or remote telemetry.

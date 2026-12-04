@@ -69,9 +69,9 @@ Users can select any arbitrary HEX color via color picker or HEX input, plus qui
 
 - **Application Shell (`h-screen w-screen overflow-hidden flex flex-col`)**:
   - **Top Toolbar (`h-14`, `#081426`)**: Logo (`Stator Designer`), Project actions (`New`, `Open`, `Save`), `Undo` / `Redo`, `Export SVG`, `Export PNG`, `Print A4`, Sync indicator, `Settings`.
-  - **Main Three-Pane Workspace (`flex-1 flex min-h-0`)**:
-    - **Left Sidebar (`w-72` / 288px)**: `Stator Type`, `Slots` (`+ Add 1`, `- Remove 1`, numeric input), `Dimensions (mm)` (`OD`, `ID`, `Slot Depth`, `Slot Width`, derived `Core Thickness`), `Display Options`.
-    - **Center Workspace (`flex-1 flex flex-col bg-white relative`)**: Compact top `DrawingToolbar` (`Select`, `Connect`, `Pan`, `Measure`, zoom controls, visibility toggles, `Deselect`) above the interactive `StatorCanvas` SVG viewport.
-    - **Right Inspector (`w-80` / 320px)**: Stacked `Design Info` summary + `Selected Slot / Selected Wire` properties panel + `Winding Groups` manager + Legend.
+  - **Main Three-Pane Workspace (`flex-1 flex min-h-0 relative`)**:
+    - **Left Sidebar (`w-72` / 288px on `lg+`, slide-over drawer on `< lg`)**: `Stator Type`, `Slots` (`+ Add 1`, `- Remove 1`, numeric input), `Dimensions (mm)` (`OD`, `ID`, `Slot Depth`, `Slot Width`, derived `Core Thickness`), `Display Options`.
+    - **Center Workspace (`flex-1 flex flex-col bg-white relative`)**: Compact top `DrawingToolbar` (`Select`, `Connect`, `Pan`, `Measure`, zoom controls, visibility toggles, `Deselect`) above the interactive `StatorCanvas` SVG viewport with mouse wheel/drag and mobile single-finger pan + two-finger pinch-to-zoom (`touch-action: none`).
+    - **Right Inspector (`w-80` / 320px on `lg+`, slide-over drawer on `< lg`)**: Stacked `Design Info` summary + `Selected Slot / Selected Wire` properties panel + `Winding Groups` manager + Legend.
 - **Icons**: Lucide React (`strokeWidth={1.75}`, `w-4 h-4` in buttons/toolbars).
 - **Print Stylesheet**: `@media print` hides Top Toolbar, Left Sidebar, Right Inspector, and Drawing Toolbar, rendering only the white A4 millimeter sheet.

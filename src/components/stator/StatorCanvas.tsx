@@ -34,6 +34,11 @@ export function StatorCanvas() {
   const [spacePressed, setSpacePressed] = useState(false);
   const [cursorSvgPt, setCursorSvgPt] = useState<Point2D | null>(null);
   const panDragRef = useRef<{ x: number; y: number } | null>(null);
+  const touchGestureRef = useRef<
+    | { mode: 'pan'; x: number; y: number }
+    | { mode: 'pinch'; dist: number; midX: number; midY: number }
+    | null
+  >(null);
 
   const geometry = useMemo(
     () => computeStatorGeometry(project.stator, project.slots),
@@ -145,10 +150,11 @@ export function StatorCanvas() {
         Zoom: {Math.round(viewport.zoom * 100)}%
       </div>
 
-      <svg
+        <svg
         ref={svgRef}
         id="stator-main-svg"
         viewBox={viewBoxStr}
+        style={{ touchAction: 'none' }}
         className={`h-full w-full block ${
           effectivePanMode
             ? isPanning
@@ -191,6 +197,66 @@ export function StatorCanvas() {
         onMouseLeave={() => {
           setIsPanning(false);
           panDragRef.current = null;
+        }}
+        onTouchStart={(e) => {
+          if (e.touches.length === 2) {
+            const [t1, t2] = [e.touches[0], e.touches[1]];
+            const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+            touchGestureRef.current = {
+              mode: 'pinch',
+              dist,
+              midX: (t1.clientX + t2.clientX) / 2,
+              midY: (t1.clientY + t2.clientY) / 2,
+            };
+          } else if (e.touches.length === 1 && effectivePanMode) {
+            const t = e.touches[0];
+            touchGestureRef.current = { mode: 'pan', x: t.clientX, y: t.clientY };
+            setIsPanning(true);
+          }
+        }}
+        onTouchMove={(e) => {
+          const gesture = touchGestureRef.current;
+          if (!gesture || !svgRef.current) return;
+          const rect = svgRef.current.getBoundingClientRect();
+          const minDim = Math.min(rect.width, rect.height);
+          if (minDim === 0) return;
+          const svgPerPx = (halfSpan * 2) / minDim;
+
+          if (e.touches.length === 2 && gesture.mode === 'pinch') {
+            const [t1, t2] = [e.touches[0], e.touches[1]];
+            const nextDist = Math.hypot(
+              t2.clientX - t1.clientX,
+              t2.clientY - t1.clientY,
+            );
+            const nextMidX = (t1.clientX + t2.clientX) / 2;
+            const nextMidY = (t1.clientY + t2.clientY) / 2;
+            if (gesture.dist > 0 && nextDist > 0) {
+              zoomBy(nextDist / gesture.dist);
+            }
+            const dx = (nextMidX - gesture.midX) * svgPerPx;
+            const dy = (nextMidY - gesture.midY) * svgPerPx;
+            panBy(dx, dy);
+            touchGestureRef.current = {
+              mode: 'pinch',
+              dist: nextDist,
+              midX: nextMidX,
+              midY: nextMidY,
+            };
+          } else if (e.touches.length === 1 && gesture.mode === 'pan') {
+            const t = e.touches[0];
+            const dx = (t.clientX - gesture.x) * svgPerPx;
+            const dy = (t.clientY - gesture.y) * svgPerPx;
+            touchGestureRef.current = { mode: 'pan', x: t.clientX, y: t.clientY };
+            panBy(dx, dy);
+          }
+        }}
+        onTouchEnd={() => {
+          touchGestureRef.current = null;
+          setIsPanning(false);
+        }}
+        onTouchCancel={() => {
+          touchGestureRef.current = null;
+          setIsPanning(false);
         }}
         onClick={(e) => {
           if (effectivePanMode) return;

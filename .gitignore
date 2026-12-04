@@ -1,6 +1,14 @@
 node_modules/
 dist/
+docs/
 dist-node/
+dist-electron/
+release/
 .stator-designer/
 *.local
 .DS_Store
+*.apk
+android/.gradle/
+android/app/build/
+android/build/
+android/capacitor-cordova-android-plugins/

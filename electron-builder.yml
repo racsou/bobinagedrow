@@ -1,0 +1,23 @@
+appId: org.bobinagehub.statordesigner
+productName: Stator Designer
+copyright: Copyright © 2026 Stator Designer Contributors (MIT)
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  - LICENSE
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Engineering
+  synopsis: Open-source 2D motor stator & bobinage wiring study tool
+win:
+  target:
+    - nsis
+mac:
+  target:
+    - dmg
+  category: public.app-category.education

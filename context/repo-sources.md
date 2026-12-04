@@ -16,6 +16,8 @@ This document catalogs the vetted, permissively licensed packages used in **Stat
 | **Schema Validation**   | `zod`                                  | MIT     | Strict runtime validation for JSON import/export, API payloads, MCP tools  |
 | **Browser Persistence** | `idb`                                  | ISC     | Clean Promise/TypeScript wrapper around browser `IndexedDB`                |
 | **Local Sync Server**   | `express` + `ws` + `cors`              | MIT     | Localhost (`127.0.0.1`) REST API & WebSocket real-time state sync          |
+| **Desktop App Shell**   | `electron` + `electron-builder`        | MIT     | Cross-platform local Desktop app, native file dialogs, A4 PDF export       |
+| **Android App Shell**   | `@capacitor/core`, `@capacitor/android`, `@capacitor/filesystem`, `@capacitor/share` | MIT | Native Android APK wrapper, file sharing/export, Android PrintManager bridge |
 | **MCP Integration**     | `@modelcontextprotocol/sdk`            | MIT     | Official Model Context Protocol TypeScript SDK (`McpServer`, `StdioServerTransport`) |
 | **Testing**             | `vitest`                               | MIT     | Fast unit & integration testing for pure engine, A4 math, API, and MCP     |
 
@@ -23,6 +25,6 @@ This document catalogs the vetted, permissively licensed packages used in **Stat
 
 ## Licensing & Compliance Invariants
 
-1. **Permissive Licenses Only**: All runtime and development dependencies use MIT, ISC, or Apache-2.0 licenses.
+1. **Permissive Licenses Only (MIT Root License)**: Stator Designer is licensed under the MIT License (`LICENSE`). All runtime and development dependencies use MIT, ISC, or Apache-2.0 licenses.
 2. **Zero Copyleft Contamination**: No GPL, AGPL, or LGPL libraries are included.
 3. **Pure Math Ownership**: All stator polar slot geometry, core thickness validation, curved Bezier/arc wire lane routing, and A4 millimeter layout calculations are original pure TypeScript modules under `src/engine/` and `src/printing/`.

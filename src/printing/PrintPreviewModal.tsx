@@ -1,11 +1,16 @@
 import { useMemo } from 'react';
-import { AlertTriangle, CheckCircle2, Printer, X } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, FileDown, Printer, X } from 'lucide-react';
 import type {
   PagePlacement,
   PageSizePreset,
   PrintScaleMode,
 } from '../types/index.js';
 import { useDesignerStore } from '../store/useDesignerStore.js';
+import {
+  exportA4PdfDocument,
+  getRuntimePlatform,
+  printA4Document,
+} from '../platform/platformBridge.js';
 import { computeA4Layout } from './a4LayoutEngine.js';
 import { PrintSheet } from './PrintSheet.js';
 
@@ -26,6 +31,8 @@ export function PrintPreviewModal() {
   const project = useDesignerStore((s) => s.project);
   const setActiveModal = useDesignerStore((s) => s.setActiveModal);
   const updatePrintLayout = useDesignerStore((s) => s.updatePrintLayout);
+  const setStatusBanner = useDesignerStore((s) => s.setStatusBanner);
+  const isElectron = getRuntimePlatform() === 'electron';
 
   const layout = project.printLayout;
   const computed = useMemo(
@@ -74,9 +81,32 @@ export function PrintPreviewModal() {
               </span>
             )}
 
+            {isElectron && (
+              <button
+                type="button"
+                onClick={() => {
+                  const slug =
+                    project.name.toLowerCase().replace(/[^a-z0-9-_]+/g, '-') || 'stator';
+                  void exportA4PdfDocument(layout.orientation, `${slug}-a4.pdf`).then(
+                    (res) => {
+                      if (res.saved) {
+                        setStatusBanner('Exported A4 PDF sheet.');
+                      }
+                    },
+                  );
+                }}
+                className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/20 cursor-pointer"
+              >
+                <FileDown className="h-4 w-4" />
+                <span>Save PDF</span>
+              </button>
+            )}
+
             <button
               type="button"
-              onClick={() => window.print()}
+              onClick={() =>
+                void printA4Document(layout.orientation, `${project.name} - A4`)
+              }
               className="inline-flex items-center gap-1.5 rounded-md bg-[#0CA3FF] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#0284C7] cursor-pointer"
             >
               <Printer className="h-4 w-4" />
@@ -95,9 +125,9 @@ export function PrintPreviewModal() {
         </div>
 
         {/* Preview Workspace + Left Settings */}
-        <div className="flex-1 min-h-0 flex">
+        <div className="flex-1 min-h-0 flex flex-col md:flex-row">
           {/* Print Layout Controls */}
-          <aside className="w-80 shrink-0 bg-[#F8FAFC] border-e border-[#CBD5E1] overflow-y-auto p-3 space-y-3 text-xs">
+          <aside className="w-full md:w-80 max-h-[42vh] md:max-h-none shrink-0 bg-[#F8FAFC] border-b md:border-b-0 md:border-e border-[#CBD5E1] overflow-y-auto p-3 space-y-3 text-xs">
             {/* Orientation */}
             <section className="rounded-lg border border-[#E2E8F0] bg-white p-3 space-y-2">
               <h3 className="text-[11px] font-bold uppercase tracking-wider text-[#0F172A]">

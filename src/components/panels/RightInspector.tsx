@@ -18,6 +18,8 @@ export function RightInspector() {
   const updateSlotMeta = useDesignerStore((s) => s.updateSlotMeta);
   const updateConnection = useDesignerStore((s) => s.updateConnection);
   const deleteConnection = useDesignerStore((s) => s.deleteConnection);
+  const mobileDrawer = useDesignerStore((s) => s.mobileDrawer);
+  const setMobileDrawer = useDesignerStore((s) => s.setMobileDrawer);
 
   const geometry = computeStatorGeometry(project.stator, project.slots);
   const selectedConnection = project.connections.find(
@@ -28,8 +30,31 @@ export function RightInspector() {
   );
   const primarySlot = selectedSlots.length === 1 ? selectedSlots[0] : null;
 
+  const isOpenMobile = mobileDrawer === 'inspector';
+
   return (
-    <aside className="no-print w-80 shrink-0 bg-[#F8FAFC] border-s border-[#CBD5E1] overflow-y-auto p-3 flex flex-col gap-3">
+    <aside
+      className={`no-print w-80 max-w-[90vw] shrink-0 bg-[#F8FAFC] border-s border-[#CBD5E1] overflow-y-auto p-3 flex-col gap-3 ${
+        isOpenMobile
+          ? 'fixed inset-y-0 end-0 z-40 flex shadow-2xl'
+          : 'hidden lg:flex'
+      }`}
+    >
+      {/* Mobile Drawer Header */}
+      <div className="lg:hidden flex items-center justify-between pb-2 border-b border-[#E2E8F0]">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+          Inspector &amp; Winding Groups
+        </span>
+        <button
+          type="button"
+          onClick={() => setMobileDrawer('none')}
+          className="rounded-md p-1 text-[#475569] hover:bg-[#E2E8F0]"
+          aria-label="Close Inspector"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+
       {/* Design Summary Card */}
       <section className="rounded-lg border border-[#E2E8F0] bg-white p-3">
         <div className="flex items-center gap-2 mb-2">

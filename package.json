@@ -1,9 +1,26 @@
 {
   "name": "stator-designer",
   "version": "1.0.0",
-  "private": true,
+  "license": "MIT",
+  "author": "Rachid Ali <rachid15ali@gmail.com>",
+  "homepage": "https://github.com/racsou/bobinagedrow",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/racsou/bobinagedrow.git"
+  },
   "type": "module",
-  "description": "Local-first 2D Stator Designer web application, A4 printing system, local sync server, and MCP server",
+  "main": "dist-electron/electron/main.js",
+  "description": "Open-source local-first 2D bobinage wiring & stator study tool for Web, Desktop (Electron), and Android (Capacitor) with zero external servers",
+  "keywords": [
+    "bobinage",
+    "stator",
+    "rewinding",
+    "motor-wiring",
+    "water-pump",
+    "offline-first",
+    "electron",
+    "capacitor"
+  ],
   "scripts": {
     "dev": "vite",
     "dev:server": "tsx watch server/index.ts",
@@ -14,9 +31,20 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "mcp": "tsx mcp-server/index.ts",
-    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "desktop:dev": "node scripts/dev-desktop.mjs",
+    "desktop:build": "npm run build && tsc -p tsconfig.electron.json",
+    "desktop:pack": "npm run desktop:build && electron-builder --linux dir",
+    "desktop:release": "npm run desktop:build && electron-builder --linux AppImage deb --win nsis zip",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:apk": "npm run android:sync && node scripts/build-android-apk.mjs",
+    "release:artifacts": "npm run build && node scripts/build-release-artifacts.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
     "@modelcontextprotocol/sdk": "^1.12.0",
     "cors": "^2.8.5",
     "express": "^5.1.0",
@@ -29,6 +57,7 @@
     "zustand": "^5.0.5"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.0.0",
     "@tailwindcss/vite": "^4.1.7",
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.2",
@@ -37,10 +66,13 @@
     "@types/react-dom": "^19.1.4",
     "@types/ws": "^8.18.1",
     "@vitejs/plugin-react": "^4.5.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
     "jsdom": "^26.1.0",
     "tailwindcss": "^4.1.7",
     "tsx": "^4.19.4",
     "typescript": "^5.8.3",
-    "vitest": "^3.1.4"
+    "vitest": "^3.1.4",
+    "wait-on": "^9.5.1"
   }
 }

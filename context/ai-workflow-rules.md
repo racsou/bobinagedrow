@@ -11,6 +11,8 @@ Build **Stator Designer** incrementally using a spec-driven workflow grounded in
 - **Phase 2 — State Store, Interactive Canvas, Selection, Wires & Groups**: Build Zustand store with undo/redo, `#081426`/`#0CA3FF` top toolbar, left parametric sidebar, drawing toolbar, interactive pan/zoom/measure SVG workspace, individual slot selection, slot-to-slot curved wire connections, and winding groups panel.
 - **Phase 3 — Customizable A4 Print System & Exports**: Build `src/printing/` with A4 Portrait/Landscape, customizable stator size (`Full`, `Half`, `Third`, `Quarter`, `100% Actual Size`, `Custom Scale`), placement anchors (`Center`, `Left`, `Right`, `Top`, `Bottom`, corners, X/Y mm offsets), technical template blocks, 50 mm verification bar, `@media print` stylesheet, SVG export, and PNG export.
 - **Phase 4 — Persistence, Local API & MCP Server**: Implement `IndexedDB` + `.json` import/export (`src/storage/`), local Node.js REST/WebSocket sync server (`server/`), and official `@modelcontextprotocol/sdk` stdio server (`mcp-server/`) with validation and integration tests.
+- **Phase 5 — Open-Source Desktop (Electron) & Android (Capacitor) Apps**: Add MIT `LICENSE`, responsive mobile drawers & touch/pinch gestures, unified `src/platform/` bridge, Electron desktop app (`electron/`), and Capacitor Android app (`android/`) with native A4 `PrintManager` & Share/Export.
+- **Phase 6 (Planned Next Update) — Local Stator & Water-Pump Wiring Database**: Add an offline, locally-bundled database of motor stator geometries and water-pump (*pompe à eau*) bobinage wiring presets with zero external servers.
 
 ## Scoping Rules
 

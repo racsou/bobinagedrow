@@ -7,6 +7,7 @@ import {
   Plus,
   Ruler,
   SlidersHorizontal,
+  X,
 } from 'lucide-react';
 import {
   computeStatorGeometry,
@@ -21,6 +22,8 @@ export function LeftSidebar() {
   const requestSlotCountChange = useDesignerStore((s) => s.requestSlotCountChange);
   const updateDimensions = useDesignerStore((s) => s.updateDimensions);
   const setDrawingPreference = useDesignerStore((s) => s.setDrawingPreference);
+  const mobileDrawer = useDesignerStore((s) => s.mobileDrawer);
+  const setMobileDrawer = useDesignerStore((s) => s.setMobileDrawer);
 
   const { stator, preferences } = project;
   const { dimensions } = stator;
@@ -45,8 +48,31 @@ export function LeftSidebar() {
     apply(Math.max(min, Math.min(max, parsed)));
   };
 
+  const isOpenMobile = mobileDrawer === 'config';
+
   return (
-    <aside className="no-print w-72 shrink-0 bg-[#F8FAFC] border-e border-[#CBD5E1] overflow-y-auto p-3 flex flex-col gap-3">
+    <aside
+      className={`no-print w-72 shrink-0 bg-[#F8FAFC] border-e border-[#CBD5E1] overflow-y-auto p-3 flex-col gap-3 ${
+        isOpenMobile
+          ? 'fixed inset-y-0 start-0 z-40 flex shadow-2xl'
+          : 'hidden lg:flex'
+      }`}
+    >
+      {/* Mobile Drawer Header */}
+      <div className="lg:hidden flex items-center justify-between pb-2 border-b border-[#E2E8F0]">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#0F172A]">
+          Stator Configuration
+        </span>
+        <button
+          type="button"
+          onClick={() => setMobileDrawer('none')}
+          className="rounded-md p-1 text-[#475569] hover:bg-[#E2E8F0]"
+          aria-label="Close Configuration"
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
+
       {/* Stator Type */}
       <section className="rounded-lg border border-[#E2E8F0] bg-white p-3">
         <div className="flex items-center gap-2 mb-2.5">

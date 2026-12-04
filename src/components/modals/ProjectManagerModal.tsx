@@ -116,7 +116,11 @@ export function ProjectManagerModal() {
                 const slug =
                   currentProject.name.toLowerCase().replace(/[^a-z0-9-_]+/g, '-') ||
                   'stator';
-                triggerFileDownload(`${slug}.stator.json`, json, 'application/json');
+                void triggerFileDownload(
+                  `${slug}.stator.json`,
+                  json,
+                  'application/json',
+                );
               }}
               className="inline-flex items-center gap-1.5 rounded-md border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F172A] hover:bg-[#F1F5F9] cursor-pointer"
             >

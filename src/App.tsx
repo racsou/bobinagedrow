@@ -14,6 +14,8 @@ export function App() {
   const initApp = useDesignerStore((s) => s.initApp);
   const statusBanner = useDesignerStore((s) => s.statusBanner);
   const setStatusBanner = useDesignerStore((s) => s.setStatusBanner);
+  const mobileDrawer = useDesignerStore((s) => s.mobileDrawer);
+  const setMobileDrawer = useDesignerStore((s) => s.setMobileDrawer);
 
   useEffect(() => {
     void initApp();
@@ -29,7 +31,15 @@ export function App() {
     <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#EEF2F6]">
       <TopToolbar />
 
-      <div className="no-print flex-1 min-h-0 flex">
+      <div className="no-print flex-1 min-h-0 flex relative">
+        {mobileDrawer !== 'none' && (
+          <div
+            onClick={() => setMobileDrawer('none')}
+            className="fixed inset-0 z-30 bg-black/40 lg:hidden"
+            aria-hidden="true"
+          />
+        )}
+
         <LeftSidebar />
 
         <main className="flex-1 min-w-0 flex flex-col relative">

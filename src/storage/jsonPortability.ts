@@ -1,6 +1,10 @@
 import type { StatorProject } from '../types/index.js';
 import { statorProjectSchema } from '../types/schemas.js';
 import { createProjectId } from '../engine/defaults.js';
+import {
+  exportPlatformFile,
+  type ExportFileResult,
+} from '../platform/platformBridge.js';
 
 export function serializeProjectJson(project: StatorProject): string {
   return JSON.stringify(project, null, 2);
@@ -44,21 +48,12 @@ export function parseProjectJson(
   return { ok: true, project };
 }
 
-export function triggerFileDownload(
+export async function triggerFileDownload(
   filename: string,
   content: string | Blob,
   mimeType: string,
-): void {
-  const blob =
-    content instanceof Blob ? content : new Blob([content], { type: mimeType });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+): Promise<ExportFileResult> {
+  return exportPlatformFile(filename, content, mimeType);
 }
 
 /**

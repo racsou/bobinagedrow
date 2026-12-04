@@ -32,8 +32,10 @@ import {
 } from './historyMiddleware.js';
 import { indexedDbAdapter } from '../storage/indexedDbAdapter.js';
 import { LocalSyncClient, type SyncStatus } from '../storage/syncClient.js';
+import { isMobileNativePlatform } from '../platform/platformBridge.js';
 
 export type ActiveModal = 'none' | 'projects' | 'settings' | 'print';
+export type MobileDrawer = 'none' | 'config' | 'inspector';
 
 export interface ViewportState {
   zoom: number;
@@ -62,6 +64,7 @@ interface DesignerState {
   measurePoints: Point2D[];
   pendingSlotImpact: SlotCountChangeImpact | null;
   activeModal: ActiveModal;
+  mobileDrawer: MobileDrawer;
   statusBanner: string | null;
 
   // Initialization & Persistence
@@ -124,6 +127,7 @@ interface DesignerState {
 
   // Modals & Banner
   setActiveModal: (modal: ActiveModal) => void;
+  setMobileDrawer: (drawer: MobileDrawer) => void;
   setStatusBanner: (msg: string | null) => void;
 }
 
@@ -176,15 +180,19 @@ export const useDesignerStore = create<DesignerState>((set, get) => ({
   measurePoints: [],
   pendingSlotImpact: null,
   activeModal: 'none',
+  mobileDrawer: 'none',
   statusBanner: null,
 
   initApp: async () => {
     if (get().initialized) return;
 
-    const settings =
+    const rawSettings =
       typeof indexedDB !== 'undefined'
         ? await indexedDbAdapter.getSettings()
         : createDefaultSettings();
+    const settings = isMobileNativePlatform()
+      ? { ...rawSettings, autoSyncEnabled: false }
+      : rawSettings;
 
     let project = createDefaultProject('24-Slot Standard Stator', settings);
     let savedProjects: StatorProject[] = [];
@@ -793,5 +801,6 @@ export const useDesignerStore = create<DesignerState>((set, get) => ({
   clearMeasure: () => set({ measurePoints: [] }),
 
   setActiveModal: (activeModal) => set({ activeModal }),
+  setMobileDrawer: (mobileDrawer) => set({ mobileDrawer }),
   setStatusBanner: (statusBanner) => set({ statusBanner }),
 }));

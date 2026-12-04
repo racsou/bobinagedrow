@@ -10,6 +10,9 @@
 | State        | Zustand + immutable Undo/Redo history     | Canonical active project state, selection, active tool, viewport     |
 | Validation   | Zod                                       | Boundary validation for JSON imports, local API payloads, MCP inputs |
 | Browser DB   | IndexedDB (`idb`)                         | Offline-first local project & settings storage                       |
+| Platform UI  | `src/platform/platformBridge.ts`          | Unified Web / Electron / Android file export & A4 print bridge       |
+| Desktop App  | Electron + `electron-builder`             | Native Windows/macOS/Linux desktop app + A4 PDF + local sync server  |
+| Android App  | Capacitor (`@capacitor/android`) + PrintPlugin | Native Android APK with touch/pinch canvas, Share export & A4 Print |
 | Local API    | Node.js + TypeScript + Express + `ws`     | Localhost sync bridge & disk workspace store (`.stator-designer/`)   |
 | MCP Server   | `@modelcontextprotocol/sdk` + Node.js/TS  | Local stdio MCP server exposing validated stator design tools        |
 | Testing      | Vitest                                    | Unit & integration tests for geometry, store, A4 layout, API, MCP    |
@@ -21,6 +24,9 @@
 - `src/engine/` — Pure TypeScript math & SVG geometry engine (`statorGeometry.ts`, `slotManagement.ts`, `validation.ts`, `exportSvg.ts`, `connections/wireRouting.ts`). Zero React, Zustand, or DOM dependencies so both the React frontend and Node.js `server/` / `mcp-server/` execute the exact same geometry & validation rules.
 - `src/store/` — Zustand application store (`useDesignerStore.ts`) and Undo/Redo history manager (`historyMiddleware.ts`).
 - `src/storage/` — Local persistence adapters (`indexedDbAdapter.ts` for browser IndexedDB, `jsonPortability.ts` for Zod-validated JSON import/export, `syncClient.ts` for optional real-time sync with `server/`).
+- `src/platform/` — Unified platform bridge (`platformBridge.ts`) routing file downloads/exports and A4 printing cleanly across Web, Electron Desktop, and Capacitor Android.
+- `electron/` — Desktop shell (`main.ts`, `preload.cts`) embedding optional `127.0.0.1` sync server (persisting under Electron `userData`), native Save dialogs, and A4 PDF export.
+- `android/` — Capacitor Android Gradle project with `StatorPrintPlugin` (`PrintManager` A4 printing/PDF) and native file sharing via `@capacitor/filesystem` + `@capacitor/share`.
 - `src/printing/` — Customizable A4 layout math (`a4LayoutEngine.ts`), printable sheet SVG/HTML composition (`PrintSheet.tsx`), `PrintPreviewModal.tsx`, and `@media print` stylesheet (`print.css`).
 - `src/components/` — Modular React UI components:
   - `layout/` — `TopToolbar.tsx`, `LeftSidebar.tsx`, `DrawingToolbar.tsx`
@@ -34,8 +40,10 @@
 
 ## Storage Model
 
-- **IndexedDB (Primary Browser Store)**: Stores all saved `StatorProject` records, last active project ID, and `AppSettings` locally in the browser so the web app works 100% offline with zero backend dependency.
-- **Local Workspace Disk Store (`.stator-designer/workspace.json`)**: Maintained by `server/` on `127.0.0.1` so the Node.js `mcp-server/` and browser stay synchronized in real time via REST + WebSocket.
+- **IndexedDB (Primary Local Store)**: Stores all saved `StatorProject` records, last active project ID, and `AppSettings` locally inside Web, Desktop (Electron), and Android (Capacitor) so every platform works 100% offline with zero external servers.
+- **Desktop UserData & Workspace Disk Store**: Standalone CLI `server/` stores `.stator-designer/workspace.json`; packaged Electron Desktop embeds the optional loopback server using `app.getPath('userData')/stator-workspace`.
+- **Android Offline Default**: On Android (`Capacitor.isNativePlatform()`), `autoSyncEnabled` defaults to `false` so no background `127.0.0.1` WebSocket polling runs on mobile devices.
+- **Upcoming Local Preset Database (Next Update)**: Will store bundled stator and water-pump wiring presets in pure local TypeScript/JSON/IndexedDB modules with zero external servers.
 - **JSON Portability**: Any project can be exported as a versioned `.json` file and imported back after strict Zod validation.
 - **Transient UI State**: Viewport zoom/pan, active tool, hover state, selection, and connect-mode source slot live strictly in memory and are never persisted as geometry mutations.
 

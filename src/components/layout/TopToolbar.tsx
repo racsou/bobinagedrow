@@ -3,10 +3,12 @@ import {
   FilePlus2,
   FolderOpen,
   Image as ImageIcon,
+  PanelRight,
   Printer,
   Redo2,
   Save,
   Settings,
+  SlidersHorizontal,
   Undo2,
   Zap,
 } from 'lucide-react';
@@ -32,28 +34,40 @@ export function TopToolbar() {
   const undo = useDesignerStore((s) => s.undo);
   const redo = useDesignerStore((s) => s.redo);
   const setActiveModal = useDesignerStore((s) => s.setActiveModal);
+  const mobileDrawer = useDesignerStore((s) => s.mobileDrawer);
+  const setMobileDrawer = useDesignerStore((s) => s.setMobileDrawer);
   const setStatusBanner = useDesignerStore((s) => s.setStatusBanner);
 
-  const handleExportSvg = () => {
-    const svg = buildStandaloneStatorSvg(project);
-    triggerFileDownload(
-      `${sanitizeFilename(project.name)}.svg`,
-      svg,
-      'image/svg+xml;charset=utf-8',
-    );
-    setStatusBanner('Exported vector SVG diagram.');
+  const handleExportSvg = async () => {
+    try {
+      const svg = buildStandaloneStatorSvg(project);
+      const res = await triggerFileDownload(
+        `${sanitizeFilename(project.name)}.svg`,
+        svg,
+        'image/svg+xml;charset=utf-8',
+      );
+      if (res.saved) {
+        setStatusBanner('Exported vector SVG diagram.');
+      }
+    } catch (err) {
+      setStatusBanner(
+        err instanceof Error ? err.message : 'Failed to export SVG diagram.',
+      );
+    }
   };
 
   const handleExportPng = async () => {
     try {
       const svg = buildStandaloneStatorSvg(project);
       const pngBlob = await exportSvgStringToPng(svg, 2048);
-      triggerFileDownload(
+      const res = await triggerFileDownload(
         `${sanitizeFilename(project.name)}.png`,
         pngBlob,
         'image/png',
       );
-      setStatusBanner('Exported high-resolution PNG diagram (2048×2048).');
+      if (res.saved) {
+        setStatusBanner('Exported high-resolution PNG diagram (2048×2048).');
+      }
     } catch (err) {
       setStatusBanner(
         err instanceof Error ? err.message : 'Failed to export PNG image.',
@@ -141,7 +155,35 @@ export function TopToolbar() {
 
         <button
           type="button"
-          onClick={handleExportSvg}
+          onClick={() => setMobileDrawer(mobileDrawer === 'config' ? 'none' : 'config')}
+          className={`lg:hidden inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+            mobileDrawer === 'config'
+              ? 'bg-[#0CA3FF] text-white'
+              : 'text-slate-200 hover:bg-white/10'
+          }`}
+          title="Stator Config"
+        >
+          <SlidersHorizontal className="h-4 w-4" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setMobileDrawer(mobileDrawer === 'inspector' ? 'none' : 'inspector')}
+          className={`lg:hidden inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+            mobileDrawer === 'inspector'
+              ? 'bg-[#0CA3FF] text-white'
+              : 'text-slate-200 hover:bg-white/10'
+          }`}
+          title="Inspector & Groups"
+        >
+          <PanelRight className="h-4 w-4" />
+        </button>
+
+        <div className="lg:hidden mx-1 h-5 w-px bg-slate-700" />
+
+        <button
+          type="button"
+          onClick={() => void handleExportSvg()}
           className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10 transition-colors cursor-pointer"
           title="Export SVG"
         >
