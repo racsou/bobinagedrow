@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
-const landingDir = path.join(root, 'landing');
+const landingDistDir = path.join(root, 'landing', 'dist');
 const docsDir = path.join(root, 'docs');
 const releaseDir = path.join(root, 'release');
 const artifactsDir = path.join(releaseDir, 'artifacts');
@@ -14,14 +14,19 @@ if (!fs.existsSync(path.join(distDir, 'index.html'))) {
   process.exit(1);
 }
 
+if (!fs.existsSync(path.join(landingDistDir, 'index.html'))) {
+  console.error('Missing landing/dist/index.html. Run `npm run landing:build` first.');
+  process.exit(1);
+}
+
 // 1. Build GitHub Pages `docs/` directory:
-//    - docs/index.html -> Landing Page (from landing/)
+//    - docs/index.html -> React Landing Page (from landing/dist/)
 //    - docs/studio/    -> Web Studio App (from dist/)
 fs.rmSync(docsDir, { recursive: true, force: true });
 fs.mkdirSync(docsDir, { recursive: true });
-fs.cpSync(landingDir, docsDir, { recursive: true });
+fs.cpSync(landingDistDir, docsDir, { recursive: true });
 fs.cpSync(distDir, path.join(docsDir, 'studio'), { recursive: true });
-console.log('Generated GitHub Pages site in docs/ (Landing + ./studio/)');
+console.log('Generated GitHub Pages site in docs/ (React Landing + ./studio/)');
 
 // 2. Package Web Release zip (dist/) + collect Desktop & Android artifacts into release/artifacts/
 fs.mkdirSync(artifactsDir, { recursive: true });

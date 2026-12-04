@@ -70,7 +70,7 @@ npm run build
 
 - **GitHub Repository**: https://github.com/racsou/bobinagedrow
 - **Releases (Web, Linux `.AppImage`/`.deb`, Windows `.exe`/`.zip`, Android `.apk`)**: https://github.com/racsou/bobinagedrow/releases
-- **Landing Page**: `landing/` (`landing/index.html`, responsive across mobile, tablet, and desktop; bundled with `./studio/` into `docs/` via `npm run release:artifacts`)
+- **Landing Page (React + Tailwind)**: `landing/` (`npm run landing:dev` for local dev on `http://127.0.0.1:5174`, `npm run landing:build` to build `landing/dist/`, and `npm run release:artifacts` to assemble `docs/`)
 - **Developer Contact (WhatsApp)**: **Rachid Ali** — `0667068842` ([Chat on WhatsApp](https://wa.me/212667068842)) for questions or feature requests.
 
 ## License

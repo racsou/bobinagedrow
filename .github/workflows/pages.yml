@@ -26,6 +26,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: cd landing && npm ci
       - run: npm run release:artifacts
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -40,4 +41,3 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
-

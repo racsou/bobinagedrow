@@ -3,7 +3,7 @@ name: Release Web, Desktop & Android
 on:
   push:
     tags:
-      - 'v*'
+      - "v*"
   workflow_dispatch:
 
 permissions:
@@ -89,4 +89,3 @@ jobs:
           name: Stator Designer ${{ github.ref_name }}
           generate_release_notes: true
           files: all-artifacts/*
-
