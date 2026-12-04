@@ -1,44 +1,107 @@
-import { CheckCircle2, Database, Layers } from 'lucide-react';
+import { BookOpen, Check, Database, HardDrive, Map } from 'lucide-react';
+
+const ROADMAP_PHASES = [
+  {
+    phase: 'Phase 1',
+    title: 'Core Designer',
+    status: '(Completed)',
+    state: 'done',
+    icon: Check,
+  },
+  {
+    phase: 'Phase 2',
+    title: 'Wiring & Colors',
+    status: '(Completed)',
+    state: 'done',
+    icon: Check,
+  },
+  {
+    phase: 'Phase 3',
+    title: 'Stator & Pump Database',
+    status: '(Next Update • Local)',
+    state: 'current',
+    icon: Database,
+  },
+  {
+    phase: 'Phase 4',
+    title: 'Advanced Learning & Guides',
+    status: '(Planned)',
+    state: 'upcoming',
+    icon: BookOpen,
+  },
+  {
+    phase: 'Phase 5',
+    title: 'Offline Tools & Local Backup',
+    status: '(No External Servers)',
+    state: 'upcoming',
+    icon: HardDrive,
+  },
+] as const;
 
 export function RoadmapSection() {
   return (
     <section
       id="roadmap"
-      className="py-14 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full"
+      className="py-6 sm:py-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full"
     >
-      <div className="rounded-xl bg-[#081426] text-white p-6 sm:p-10 border border-[#1E293B] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-8 space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-md bg-[#0CA3FF]/15 border border-[#0CA3FF]/35 px-3 py-1 text-xs font-bold text-[#7DD3FC]">
-            <Database className="h-3.5 w-3.5 text-[#0CA3FF]" />
-            <span>Upcoming Next Update</span>
+      <div className="rounded-2xl border border-[#DCE6F2] bg-white p-6 sm:p-8 shadow-sm">
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <div className="inline-flex items-center gap-2 text-[#0D2548]">
+            <Map className="h-5 w-5 text-[#146EF5]" />
+            <h2 className="text-xl sm:text-2xl font-extrabold">Our Roadmap</h2>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold">
-            Local Offline Database for Stators &amp; Water-Pump Motors
-          </h2>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-            The next release will include a built-in, locally-bundled database of
-            different electric motor stators and water-pump (<em>pompe à eau</em>)
-            bobinage wiring specifications—slot counts, dimensions, coil pitches, and
-            reference schemes—running <strong>100% locally with zero external servers</strong>.
+          <p className="mt-1.5 text-xs sm:text-sm text-[#475569]">
+            We&apos;re working to make Stator Designer even more powerful—100% locally with
+            zero external servers. Here&apos;s what&apos;s coming next:
           </p>
         </div>
 
-        <div className="lg:col-span-4 flex flex-col gap-3 rounded-lg bg-white/5 border border-white/10 p-5 text-xs text-slate-200">
-          <div className="flex items-center gap-2 font-bold text-white text-sm">
-            <Layers className="h-4 w-4 text-[#0CA3FF]" />
-            <span>Planned Local Preset Categories</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-[#0CA3FF] shrink-0" />
-            <span>Single-phase water-pump stators (12 / 24 slots)</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-[#0CA3FF] shrink-0" />
-            <span>Three-phase induction stators (24 / 36 / 48 slots)</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-[#0CA3FF] shrink-0" />
-            <span>100% offline local catalog — no external servers</span>
+        <div className="relative">
+          {/* Desktop Horizontal Connector */}
+          <div
+            className="hidden md:block absolute top-5 left-[10%] right-[10%] h-0.5 bg-[#DCE6F2]"
+            aria-hidden="true"
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-6 relative z-10">
+            {ROADMAP_PHASES.map((step) => {
+              const Icon = step.icon;
+              const circleClasses =
+                step.state === 'done'
+                  ? 'bg-[#22C55E] text-white border-[#16A34A]'
+                  : step.state === 'current'
+                    ? 'bg-[#146EF5] text-white border-[#0E58CC] ring-4 ring-[#146EF5]/20'
+                    : 'bg-[#E2E8F0] text-[#475569] border-[#CBD5E1]';
+
+              const statusColor =
+                step.state === 'done'
+                  ? 'text-[#16A34A]'
+                  : step.state === 'current'
+                    ? 'text-[#146EF5] font-bold'
+                    : 'text-[#64748B]';
+
+              return (
+                <div
+                  key={step.phase}
+                  className="flex flex-col items-center text-center"
+                >
+                  <div
+                    className={`h-10 w-10 rounded-full border flex items-center justify-center shadow-xs ${circleClasses}`}
+                  >
+                    <Icon className="h-4.5 w-4.5" strokeWidth={2.2} />
+                  </div>
+                  <div className="mt-3 text-xs font-bold text-[#475569]">
+                    {step.phase}
+                  </div>
+                  <div className="text-sm font-extrabold text-[#0D2548] mt-0.5 leading-snug">
+                    {step.title}
+                  </div>
+                  <div className={`text-[11px] mt-0.5 ${statusColor}`}>
+                    {step.status}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

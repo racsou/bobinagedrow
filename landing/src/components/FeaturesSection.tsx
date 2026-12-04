@@ -1,29 +1,30 @@
-import { Cable, Cpu, HardDrive, Printer } from 'lucide-react';
+import { BookOpen, Database, Palette, PencilRuler, Printer } from 'lucide-react';
 
-const FEATURES = [
+const KEY_FEATURES = [
   {
-    icon: Cpu,
-    title: 'Parametric 2D Geometry',
-    description:
-      'Configure Standard, Tapered, or Semi-Closed radial slots, slot counts, OD/ID, slot depth, and width with instant radial math validation (1 SVG unit = 1 mm).',
+    icon: PencilRuler,
+    title: 'Interactive Stator Designer',
+    description: 'Draw and configure stators with ease.',
   },
   {
-    icon: Cable,
-    title: 'Slot-to-Slot Bobinage Wiring',
-    description:
-      'Connect slots visually with automatic multi-lane curved routing, phase color presets, wire thickness controls, and color-coded winding groups.',
+    icon: Palette,
+    title: 'Colored Wiring',
+    description: 'Connect slots and visualize windings.',
   },
   {
     icon: Printer,
-    title: 'Custom A4 Print & Exports',
-    description:
-      'Print Portrait or Landscape A4 sheets (Full, Half, Third, 100% Actual Size 1:1 with 50 mm calibration bar) or export SVG, PNG, PDF, and JSON.',
+    title: 'A4 Print Support',
+    description: 'Print your designs for study and practice.',
   },
   {
-    icon: HardDrive,
-    title: '100% Local Persistence',
-    description:
-      'Projects save locally in IndexedDB with Undo/Redo history and portable JSON import/export—no cloud accounts, no tracking, no external servers.',
+    icon: BookOpen,
+    title: 'Winding Knowledge',
+    description: 'Learn from real examples and guides.',
+  },
+  {
+    icon: Database,
+    title: 'Future Database',
+    description: 'Access local stator and pump data offline.',
   },
 ] as const;
 
@@ -31,34 +32,32 @@ export function FeaturesSection() {
   return (
     <section
       id="features"
-      className="py-14 sm:py-18 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full"
+      className="py-10 sm:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full"
     >
-      <div className="max-w-2xl mb-10">
-        <span className="text-xs font-bold uppercase tracking-wider text-[#0284C7]">
-          Built for Bobinage Study &amp; Workshop Precision
-        </span>
-        <h2 className="mt-2 text-2xl sm:text-3xl font-extrabold text-[#0F172A]">
-          Everything Needed to Analyze &amp; Document Stator Windings
+      {/* Centered Heading with Flanking Lines matching mockup */}
+      <div className="flex items-center justify-center gap-4 mb-7">
+        <span className="h-px flex-1 max-w-[160px] bg-[#CBD5E1]" />
+        <h2 className="text-xl sm:text-2xl font-extrabold text-[#0D2548] tracking-tight">
+          Key Features
         </h2>
-        <p className="mt-2 text-sm sm:text-base text-[#475569]">
-          Designed with the crisp CAD drafting clarity of Stator Designer so learners
-          and technicians can focus on clean winding geometry.
-        </p>
+        <span className="h-px flex-1 max-w-[160px] bg-[#CBD5E1]" />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {FEATURES.map((item) => {
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {KEY_FEATURES.map((item) => {
           const Icon = item.icon;
           return (
             <article
               key={item.title}
-              className="rounded-lg border border-[#CBD5E1] bg-white p-5 hover:border-[#0CA3FF] transition-colors"
+              className="rounded-xl border border-[#DCE6F2] bg-white p-5 text-center shadow-2xs hover:border-[#146EF5] hover:shadow-sm transition-all flex flex-col items-center"
             >
-              <div className="h-10 w-10 rounded-md bg-[#E0F2FE] border border-[#0CA3FF]/30 flex items-center justify-center mb-4">
-                <Icon className="h-5 w-5 text-[#0284C7]" strokeWidth={1.75} />
+              <div className="h-11 w-11 rounded-xl bg-[#EAF2FE] border border-[#CFE0F5] flex items-center justify-center mb-3.5">
+                <Icon className="h-5 w-5 text-[#146EF5]" strokeWidth={1.85} />
               </div>
-              <h3 className="text-base font-bold text-[#0F172A]">{item.title}</h3>
-              <p className="mt-1.5 text-xs sm:text-sm text-[#475569] leading-relaxed">
+              <h3 className="text-sm font-extrabold text-[#0D2548] leading-snug">
+                {item.title}
+              </h3>
+              <p className="mt-1.5 text-xs text-[#475569] leading-relaxed">
                 {item.description}
               </p>
             </article>
