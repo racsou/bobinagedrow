@@ -88,4 +88,16 @@ describe('Designer Store (Selection, Connections, Undo/Redo, Slot Conflict)', ()
     expect(updated.find((c) => c.id === w1.id)?.color).toBe('#16A34A');
     expect(updated.find((c) => c.id === w2.id)?.color).toBe('#EF4444');
   });
+
+  it('opens the inspector drawer automatically when selecting a wire', () => {
+    const store = useDesignerStore.getState();
+    store.setMobileDrawer('none');
+    store.createConnection('slot-1', 'slot-7', { color: '#EF4444' });
+    const [wire] = useDesignerStore.getState().project.connections;
+
+    useDesignerStore.getState().selectConnection(wire.id);
+    const state = useDesignerStore.getState();
+    expect(state.selectedConnectionId).toBe(wire.id);
+    expect(state.mobileDrawer).toBe('inspector');
+  });
 });

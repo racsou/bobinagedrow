@@ -35,7 +35,7 @@
     "desktop:dev": "node scripts/dev-desktop.mjs",
     "desktop:build": "npm run build && tsc -p tsconfig.electron.json",
     "desktop:pack": "npm run desktop:build && electron-builder --linux dir",
-    "desktop:release": "npm run desktop:build && electron-builder --linux AppImage deb --win nsis zip",
+    "desktop:release": "npm run desktop:build && electron-builder --linux AppImage deb --win zip",
     "android:sync": "npm run build && npx cap sync android",
     "android:apk": "npm run android:sync && node scripts/build-android-apk.mjs",
     "release:artifacts": "npm run build && node scripts/build-release-artifacts.mjs"

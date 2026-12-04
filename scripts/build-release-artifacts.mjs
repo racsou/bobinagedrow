@@ -4,34 +4,24 @@ import { spawnSync } from 'node:child_process';
 
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
+const landingDir = path.join(root, 'landing');
 const docsDir = path.join(root, 'docs');
 const releaseDir = path.join(root, 'release');
 const artifactsDir = path.join(releaseDir, 'artifacts');
 
-if (!fs.existsSync(path.join(distDir, 'landing.html'))) {
-  console.error('Missing dist/landing.html. Run `npm run build` first.');
+if (!fs.existsSync(path.join(distDir, 'index.html'))) {
+  console.error('Missing dist/index.html. Run `npm run build` first.');
   process.exit(1);
 }
 
-// 1. Build GitHub Pages `docs/` directory (Landing at index.html, Studio at studio.html)
+// 1. Build GitHub Pages `docs/` directory:
+//    - docs/index.html -> Landing Page (from landing/)
+//    - docs/studio/    -> Web Studio App (from dist/)
 fs.rmSync(docsDir, { recursive: true, force: true });
 fs.mkdirSync(docsDir, { recursive: true });
-fs.cpSync(path.join(distDir, 'assets'), path.join(docsDir, 'assets'), {
-  recursive: true,
-});
-
-const studioHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf-8');
-fs.writeFileSync(path.join(docsDir, 'studio.html'), studioHtml, 'utf-8');
-
-const landingHtml = fs
-  .readFileSync(path.join(distDir, 'landing.html'), 'utf-8');
-fs.writeFileSync(path.join(docsDir, 'index.html'), landingHtml, 'utf-8');
-
-// Also adjust LandingPage studio target inside docs/assets? Wait: LandingApp passes "./index.html"
-// so let's keep `docs/studio.html` AND write a tiny redirect or rewrite `./index.html` in docs?
-// Better: copy `docs/index.html` only for landing and update the JS bundle? No — let's avoid mutating JS!
-// Instead, `src/landing/main.tsx` checks if `window.location.pathname` is served from docs/ or has studio.html!
-console.log('Generated GitHub Pages site in docs/');
+fs.cpSync(landingDir, docsDir, { recursive: true });
+fs.cpSync(distDir, path.join(docsDir, 'studio'), { recursive: true });
+console.log('Generated GitHub Pages site in docs/ (Landing + ./studio/)');
 
 // 2. Package Web Release zip (dist/) + collect Desktop & Android artifacts into release/artifacts/
 fs.mkdirSync(artifactsDir, { recursive: true });

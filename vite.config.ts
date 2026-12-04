@@ -11,14 +11,6 @@ export default defineConfig({
       '@': path.resolve(__dirname, 'src'),
     },
   },
-  build: {
-    rollupOptions: {
-      input: {
-        main: path.resolve(__dirname, 'index.html'),
-        landing: path.resolve(__dirname, 'landing.html'),
-      },
-    },
-  },
   server: {
     port: 5173,
     host: '127.0.0.1',

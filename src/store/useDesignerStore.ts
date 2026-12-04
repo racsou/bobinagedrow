@@ -639,6 +639,7 @@ export const useDesignerStore = create<DesignerState>((set, get) => ({
       selectedConnectionId: connectionId,
       selectedSlotIds: [],
       connectSourceSlotId: null,
+      ...(connectionId ? { mobileDrawer: 'inspector' as const } : {}),
     });
   },
 

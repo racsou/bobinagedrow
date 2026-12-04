@@ -76,7 +76,10 @@ export function TopToolbar() {
   };
 
   return (
-    <header className="no-print h-14 shrink-0 bg-[#081426] text-white border-b border-[#1E293B] px-4 flex items-center justify-between gap-3">
+    <header
+      className="no-print min-h-14 shrink-0 bg-[#081426] text-white border-b border-[#1E293B] px-3 sm:px-4 pb-1 flex items-center justify-between gap-2 sm:gap-3"
+      style={{ paddingTop: 'max(0.25rem, env(safe-area-inset-top))' }}
+    >
       {/* Brand Logo & Active Project Title */}
       <div className="flex items-center gap-3 min-w-0">
         <div className="flex items-center gap-2 shrink-0">

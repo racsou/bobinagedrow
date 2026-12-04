@@ -28,11 +28,12 @@ Phase 5 — Multi-Platform Open-Source Web, Desktop (Electron) & Android (Capaci
   - Added unified `src/platform/platformBridge.ts` routing exports (`.svg`, `.png`, `.json`) and A4 printing/PDF cleanly across Web, Electron Desktop, and Capacitor Android.
   - Added responsive `< lg` slide-over drawers (`LeftSidebar`, `RightInspector`) and touch/pinch-to-zoom gestures on `StatorCanvas`.
   - Built Electron Desktop shell (`electron/main.ts`, `electron/preload.cts`, `electron-builder.yml`) with native Save dialogs, A4 printing & PDF export, and optional `127.0.0.1` sync bridge storing workspace data in `app.getPath('userData')`.
-  - Scaffolded Capacitor Android project (`android/`) with `StatorPrintPlugin.java` (`PrintManager` A4 print/PDF), `@capacitor/filesystem` + `@capacitor/share` file export, and offline-by-default mobile sync settings.
+  - Scaffolded Capacitor Android project (`android/`) with `StatorPrintPlugin.java` (`PrintManager` A4 print/PDF), `@capacitor/filesystem` + `@capacitor/share` file export, non-overlapping status bar (`WindowCompat.setDecorFitsSystemWindows`), auto-opening wire color/group inspector drawer on wire selection, and offline-by-default mobile sync settings.
+  - Added standalone responsive `landing/` site (`landing/index.html`, `landing/styles.css`, `landing/app.js`) with interactive 2D SVG stator preview, GitHub repo link (`racsou/bobinagedrow`), and Rachid Ali WhatsApp contact (`0667068842`), plus GitHub Actions workflows (`.github/workflows/release.yml`, `.github/workflows/pages.yml`).
 - **Verification**:
   - `npm run typecheck`: 0 errors across `tsconfig.json`, `tsconfig.node.json`, and `tsconfig.electron.json`.
-  - `npm test`: 4 test files, 16/16 tests passed (`tests/engine.test.ts`, `tests/storage-store.test.ts`, `tests/server-mcp.test.ts`, `tests/platform-bridge.test.ts`).
-  - `npm run desktop:pack`: Clean Electron Linux package (`release/linux-unpacked/stator-designer`).
+  - `npm test`: 4 test files, 17/17 tests passed (`tests/engine.test.ts`, `tests/storage-store.test.ts`, `tests/server-mcp.test.ts`, `tests/platform-bridge.test.ts`).
+  - `npm run desktop:release`: Clean Electron Linux (`.AppImage`, `.deb`) and Windows (`.zip`) desktop packages in `release/artifacts/`.
   - `npm run android:apk`: Clean Android debug APK (`android/app/build/outputs/apk/debug/app-debug.apk`).
 
 ## Next Up (Phase 6 — Planned Next Update)

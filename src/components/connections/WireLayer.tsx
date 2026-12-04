@@ -76,7 +76,7 @@ export function WireLayer({
                 d={w.pathD}
                 fill="none"
                 stroke="transparent"
-                strokeWidth={Math.max(4.5, baseThickness + 3)}
+                strokeWidth={Math.max(7, baseThickness + 5)}
                 strokeLinecap="round"
               />
             )}
