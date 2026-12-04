@@ -9,6 +9,8 @@ release/
 .stator-designer/
 *.local
 .DS_Store
+.vercel
+landing/.vercel
 *.apk
 android/.gradle/
 android/app/build/
