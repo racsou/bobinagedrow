@@ -55,10 +55,7 @@ export function PrintPreviewModal() {
       {/* Screen Print Preview Modal */}
       <div className="no-print fixed inset-0 z-50 flex flex-col bg-[#0F172A]/85">
         {/* Top Preview Bar */}
-        <div
-          className="min-h-14 shrink-0 bg-[#081426] text-white border-b border-[#1E293B] px-4 sm:px-5 pb-1 flex flex-wrap items-center justify-between gap-3"
-          style={{ paddingTop: 'max(0.25rem, env(safe-area-inset-top))' }}
-        >
+        <div className="min-h-14 shrink-0 bg-[#081426] text-white border-b border-[#1E293B] px-4 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Printer className="h-5 w-5 text-[#0CA3FF]" />
             <div>

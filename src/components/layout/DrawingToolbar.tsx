@@ -32,9 +32,9 @@ export function DrawingToolbar() {
     connectSourceSlotId !== null;
 
   return (
-    <div className="no-print shrink-0 bg-[#F8FAFC] border-b border-[#CBD5E1] px-3 py-1.5 flex items-center justify-between gap-2 overflow-x-auto">
+    <div className="no-print relative z-10 shrink-0 bg-[#F8FAFC] border-b border-[#CBD5E1] px-3 py-1.5 flex items-center justify-between gap-2 overflow-x-auto">
       {/* Primary Drawing Tools */}
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1 shrink-0">
         <ToolButton
           active={activeTool === 'select'}
           icon={<MousePointer2 className="h-4 w-4" />}
@@ -90,7 +90,7 @@ export function DrawingToolbar() {
       </div>
 
       {/* Quick Overlay Toggles & Deselect */}
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1 shrink-0">
         <TogglePill
           active={preferences.showCenterlines}
           icon={<Crosshair className="h-3.5 w-3.5" />}

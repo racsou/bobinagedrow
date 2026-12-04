@@ -57,14 +57,6 @@ export function LeftSidebar() {
           ? 'fixed inset-y-0 start-0 z-40 flex shadow-2xl'
           : 'hidden lg:flex'
       }`}
-      style={
-        isOpenMobile
-          ? {
-              paddingTop: 'max(0.75rem, env(safe-area-inset-top))',
-              paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))',
-            }
-          : undefined
-      }
     >
       {/* Mobile Drawer Header */}
       <div className="lg:hidden flex items-center justify-between pb-2 border-b border-[#E2E8F0]">

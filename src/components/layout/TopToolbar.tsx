@@ -76,17 +76,14 @@ export function TopToolbar() {
   };
 
   return (
-    <header
-      className="no-print min-h-14 shrink-0 bg-[#081426] text-white border-b border-[#1E293B] px-3 sm:px-4 pb-1 flex items-center justify-between gap-2 sm:gap-3"
-      style={{ paddingTop: 'max(0.25rem, env(safe-area-inset-top))' }}
-    >
+    <header className="no-print h-14 shrink-0 relative z-20 bg-[#081426] text-white border-b border-[#1E293B] px-3 sm:px-4 flex items-center justify-between gap-2 sm:gap-3">
       {/* Brand Logo & Active Project Title */}
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         <div className="flex items-center gap-2 shrink-0">
           <div className="h-8 w-8 rounded-md bg-[#0CA3FF]/15 border border-[#0CA3FF]/40 flex items-center justify-center">
             <Zap className="h-4.5 w-4.5 text-[#0CA3FF]" strokeWidth={2.2} />
           </div>
-          <span className="text-lg font-bold tracking-tight">
+          <span className="text-sm sm:text-lg font-bold tracking-tight whitespace-nowrap">
             Stator <span className="text-[#0CA3FF]">Designer</span>
           </span>
         </div>
@@ -101,7 +98,7 @@ export function TopToolbar() {
       </div>
 
       {/* Primary Action Controls */}
-      <div className="flex items-center gap-1.5 overflow-x-auto">
+      <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto min-w-0 [&>button]:shrink-0 [&>div]:shrink-0">
         <button
           type="button"
           onClick={() => void createNewProject()}

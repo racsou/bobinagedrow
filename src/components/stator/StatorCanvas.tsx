@@ -127,7 +127,7 @@ export function StatorCanvas() {
   const effectivePanMode = activeTool === 'pan' || spacePressed;
 
   return (
-    <div className="relative flex-1 bg-white overflow-hidden select-none">
+    <div className="relative flex-1 min-h-0 bg-white overflow-hidden select-none">
       {/* Mode hint pill */}
       <div className="pointer-events-none absolute top-3 start-3 z-10 flex items-center gap-2">
         <span className="rounded-md border border-[#E2E8F0] bg-white/95 px-2.5 py-1 text-xs font-medium text-[#475569] shadow-xs">
