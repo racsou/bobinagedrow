@@ -6,6 +6,7 @@ import { StatorCanvas } from './components/stator/StatorCanvas.js';
 import { RightInspector } from './components/panels/RightInspector.js';
 import { DatabaseSchematicsSidebar } from './components/panels/DatabaseSchematicsSidebar.js';
 import { RightIconRail } from './components/panels/RightIconRail.js';
+import { PhaseSequenceBottomBar } from './components/panels/PhaseSequenceBottomBar.js';
 import { ProjectManagerModal } from './components/modals/ProjectManagerModal.js';
 import { SlotShrinkWarningModal } from './components/modals/SlotShrinkWarningModal.js';
 import { SettingsModal } from './components/modals/SettingsModal.js';
@@ -47,6 +48,7 @@ export function App() {
         <main className="flex-1 min-w-0 flex flex-col relative">
           <DrawingToolbar />
           <StatorCanvas />
+          <PhaseSequenceBottomBar />
 
           {statusBanner && (
             <div className="pointer-events-none absolute bottom-3 end-3 z-20 rounded-md bg-[#081426] text-white px-3 py-1.5 text-xs font-medium shadow-lg border border-[#0CA3FF]/40">

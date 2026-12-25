@@ -22,7 +22,7 @@ export function DrawingToolbar() {
 
   const setActiveTool = useDesignerStore((s) => s.setActiveTool);
   const zoomBy = useDesignerStore((s) => s.zoomBy);
-  const resetView = useDesignerStore((s) => s.resetView);
+  const clearAllWires = useDesignerStore((s) => s.clearAllWires);
   const setDrawingPreference = useDesignerStore((s) => s.setDrawingPreference);
   const clearSelection = useDesignerStore((s) => s.clearSelection);
 
@@ -80,9 +80,9 @@ export function DrawingToolbar() {
         </button>
         <button
           type="button"
-          onClick={resetView}
+          onClick={clearAllWires}
           className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-[#475569] hover:bg-[#E2E8F0] hover:text-[#0F172A] cursor-pointer"
-          title="Reset View"
+          title="Reset (Clear All Wire Lines)"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span className="hidden sm:inline">Reset</span>

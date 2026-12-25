@@ -33,7 +33,7 @@ import {
 import { indexedDbAdapter } from '../storage/indexedDbAdapter.js';
 import { LocalSyncClient, type SyncStatus } from '../storage/syncClient.js';
 import { isMobileNativePlatform } from '../platform/platformBridge.js';
-import type { StatorSchematicRecord } from '../types/schematic.js';
+import type { PhaseSequenceRow, StatorSchematicRecord } from '../types/schematic.js';
 
 export type ActiveModal = 'none' | 'projects' | 'settings' | 'print';
 export type MobileDrawer = 'none' | 'config' | 'inspector' | 'database';
@@ -69,6 +69,7 @@ interface DesignerState {
   mobileDrawer: MobileDrawer;
   activeRightPanel: RightPanelMode;
   activeSchematic: StatorSchematicRecord | null;
+  loadedSequenceRows: PhaseSequenceRow[] | null;
   statusBanner: string | null;
 
   // Initialization & Persistence
@@ -126,6 +127,7 @@ interface DesignerState {
   setZoom: (zoom: number) => void;
   panBy: (dx: number, dy: number) => void;
   resetView: () => void;
+  clearAllWires: () => void;
   addMeasurePoint: (pt: Point2D) => void;
   clearMeasure: () => void;
 
@@ -190,6 +192,7 @@ export const useDesignerStore = create<DesignerState>((set, get) => ({
   mobileDrawer: 'none',
   activeRightPanel: 'inspector',
   activeSchematic: null,
+  loadedSequenceRows: null,
   statusBanner: null,
 
   initApp: async () => {
@@ -798,6 +801,20 @@ export const useDesignerStore = create<DesignerState>((set, get) => ({
   },
 
   resetView: () => set({ viewport: { zoom: 1, panX: 0, panY: 0 } }),
+  clearAllWires: () => {
+    const cur = get().project;
+    if (cur.connections.length === 0) return;
+    commitProjectChange(set, get, {
+      ...cur,
+      connections: [],
+    });
+    set({
+      selectedConnectionId: null,
+      connectSourceSlotId: null,
+      loadedSequenceRows: null,
+      statusBanner: 'Cleared all wire lines (click Undo to revert).',
+    });
+  },
 
   addMeasurePoint: (pt) => {
     const cur = get().measurePoints;
@@ -879,6 +896,7 @@ export const useDesignerStore = create<DesignerState>((set, get) => ({
     commitProjectChange(set, get, nextProject);
     set({
       activeSchematic: null,
+      loadedSequenceRows: schematic.sequenceRows ?? null,
       selectedSlotIds: [],
       selectedConnectionId: null,
       connectSourceSlotId: null,
