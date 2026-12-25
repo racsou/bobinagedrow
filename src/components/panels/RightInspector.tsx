@@ -20,6 +20,7 @@ export function RightInspector() {
   const deleteConnection = useDesignerStore((s) => s.deleteConnection);
   const mobileDrawer = useDesignerStore((s) => s.mobileDrawer);
   const setMobileDrawer = useDesignerStore((s) => s.setMobileDrawer);
+  const activeRightPanel = useDesignerStore((s) => s.activeRightPanel);
 
   const geometry = computeStatorGeometry(project.stator, project.slots);
   const selectedConnection = project.connections.find(
@@ -31,12 +32,17 @@ export function RightInspector() {
   const primarySlot = selectedSlots.length === 1 ? selectedSlots[0] : null;
 
   const isOpenMobile = mobileDrawer === 'inspector';
+  const isInspectorVisible = activeRightPanel === 'inspector';
+
+  if (!isInspectorVisible && !isOpenMobile) {
+    return null;
+  }
 
   return (
     <aside
-      className={`no-print w-80 max-w-[90vw] shrink-0 bg-[#F8FAFC] border-s border-[#CBD5E1] overflow-y-auto p-3 flex-col gap-3 ${
+      className={`no-print w-80 max-w-[85vw] shrink-0 bg-[#F8FAFC] border-s border-[#CBD5E1] overflow-y-auto p-3 flex-col gap-3 ${
         isOpenMobile
-          ? 'fixed inset-y-0 end-0 z-40 flex shadow-2xl'
+          ? 'fixed inset-y-0 end-11 z-40 flex shadow-2xl lg:static lg:shadow-none'
           : 'hidden lg:flex'
       }`}
     >

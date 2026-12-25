@@ -6,6 +6,7 @@ import {
 } from '../../engine/index.js';
 import { useDesignerStore } from '../../store/useDesignerStore.js';
 import { StatorSvgDiagram } from './StatorSvgDiagram.js';
+import { CircularSchematicDiagram } from './CircularSchematicDiagram.js';
 
 export function StatorCanvas() {
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -18,6 +19,7 @@ export function StatorCanvas() {
   const hoveredConnectionId = useDesignerStore((s) => s.hoveredConnectionId);
   const viewport = useDesignerStore((s) => s.viewport);
   const measurePoints = useDesignerStore((s) => s.measurePoints);
+  const activeSchematic = useDesignerStore((s) => s.activeSchematic);
 
   const handleSlotClick = useDesignerStore((s) => s.handleSlotClick);
   const selectConnection = useDesignerStore((s) => s.selectConnection);
@@ -97,8 +99,12 @@ export function StatorCanvas() {
     };
   }, [clearSelection, undo, redo]);
 
+  if (activeSchematic) {
+    return <CircularSchematicDiagram schematic={activeSchematic} />;
+  }
+
   const od = project.stator.dimensions.outerDiameterMm;
-  const baseExtent = od * 0.85;
+  const baseExtent = od * 1.08;
   const halfSpan = baseExtent / viewport.zoom;
   const viewBoxStr = `${-halfSpan - viewport.panX} ${-halfSpan - viewport.panY} ${halfSpan * 2} ${halfSpan * 2}`;
 

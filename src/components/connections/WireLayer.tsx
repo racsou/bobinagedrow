@@ -24,6 +24,9 @@ export function WireLayer({
   onConnectionHover,
 }: WireLayerProps) {
   const lblFont = Math.max(2.2, Math.min(3.4, outerDiameterMm * 0.026));
+  const wireCount = routedWires.length;
+  const densityScale =
+    wireCount > 44 ? 0.5 : wireCount > 28 ? 0.65 : wireCount > 16 ? 0.82 : 1;
 
   return (
     <g data-layer="wires">
@@ -31,7 +34,7 @@ export function WireLayer({
         const isSelected = selectedConnectionId === w.connection.id;
         const isHovered = hoveredConnectionId === w.connection.id;
         const strokeColor = monochrome ? '#0F172A' : w.connection.color;
-        const baseThickness = w.connection.thickness;
+        const baseThickness = Math.max(0.45, Number((w.connection.thickness * densityScale).toFixed(2)));
 
         return (
           <g
@@ -102,15 +105,19 @@ export function WireLayer({
             <circle
               cx={w.startPoint.x}
               cy={w.startPoint.y}
-              r={Math.max(0.85, baseThickness * 0.58)}
+              r={Math.max(1.25, baseThickness * 0.8)}
               fill={strokeColor}
+              stroke="#0F172A"
+              strokeWidth={0.28}
               pointerEvents="none"
             />
             <circle
               cx={w.endPoint.x}
               cy={w.endPoint.y}
-              r={Math.max(0.85, baseThickness * 0.58)}
+              r={Math.max(1.25, baseThickness * 0.8)}
               fill={strokeColor}
+              stroke="#0F172A"
+              strokeWidth={0.28}
               pointerEvents="none"
             />
 

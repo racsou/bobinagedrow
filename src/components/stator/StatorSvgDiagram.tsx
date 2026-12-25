@@ -58,7 +58,7 @@ export function StatorSvgDiagram({
 }: StatorSvgDiagramProps) {
   const od = dimensions.outerDiameterMm;
   const id = dimensions.innerDiameterMm;
-  const pad = showDimensions ? Math.max(22, od * 0.28) : Math.max(10, od * 0.14);
+  const pad = showDimensions ? Math.max(32, od * 0.4) : Math.max(18, od * 0.24);
   const clExt = geometry.outerRadiusMm + Math.max(6, pad * 0.36);
   const dimColor = monochrome ? '#334155' : '#0CA3FF';
   const dimFont = Math.max(3.2, od * 0.042);

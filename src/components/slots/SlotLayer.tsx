@@ -28,8 +28,10 @@ export function SlotLayer({
   onSlotHover,
 }: SlotLayerProps) {
   const selectedSet = new Set(selectedSlotIds);
-  const numFontSize = Math.max(2.3, Math.min(4.2, outerDiameterMm * 0.032));
+  const pitchScale = slots.length > 24 ? Math.max(0.4, 24 / slots.length) : 1;
+  const numFontSize = Math.max(1.15, Math.min(4.2, outerDiameterMm * 0.032 * pitchScale));
   const angleFontSize = numFontSize * 0.78;
+  const baseStroke = slots.length > 40 ? 0.45 : 0.65;
 
   return (
     <g data-layer="slots">
@@ -40,7 +42,7 @@ export function SlotLayer({
 
         let fill = '#FFFFFF';
         let stroke = '#1E293B';
-        let strokeWidth = 0.65;
+        let strokeWidth = baseStroke;
 
         if (!monochrome) {
           if (isSource) {

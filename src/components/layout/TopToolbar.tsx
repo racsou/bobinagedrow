@@ -135,10 +135,11 @@ export function TopToolbar() {
           type="button"
           disabled={!canUndo}
           onClick={undo}
-          className="inline-flex items-center gap-1 rounded-md px-2 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10 disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10 disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
           title="Undo (Ctrl+Z)"
         >
-          <Undo2 className="h-4 w-4" />
+          <Undo2 className="h-4 w-4 text-amber-400" />
+          <span className="hidden sm:inline">Undo</span>
         </button>
 
         <button

@@ -4,6 +4,8 @@ import { LeftSidebar } from './components/layout/LeftSidebar.js';
 import { DrawingToolbar } from './components/layout/DrawingToolbar.js';
 import { StatorCanvas } from './components/stator/StatorCanvas.js';
 import { RightInspector } from './components/panels/RightInspector.js';
+import { DatabaseSchematicsSidebar } from './components/panels/DatabaseSchematicsSidebar.js';
+import { RightIconRail } from './components/panels/RightIconRail.js';
 import { ProjectManagerModal } from './components/modals/ProjectManagerModal.js';
 import { SlotShrinkWarningModal } from './components/modals/SlotShrinkWarningModal.js';
 import { SettingsModal } from './components/modals/SettingsModal.js';
@@ -54,6 +56,8 @@ export function App() {
         </main>
 
         <RightInspector />
+        <DatabaseSchematicsSidebar />
+        <RightIconRail />
       </div>
 
       {/* Modals & Printable A4 Sheet */}

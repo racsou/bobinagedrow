@@ -33,9 +33,11 @@ import {
 import { indexedDbAdapter } from '../storage/indexedDbAdapter.js';
 import { LocalSyncClient, type SyncStatus } from '../storage/syncClient.js';
 import { isMobileNativePlatform } from '../platform/platformBridge.js';
+import type { StatorSchematicRecord } from '../types/schematic.js';
 
 export type ActiveModal = 'none' | 'projects' | 'settings' | 'print';
-export type MobileDrawer = 'none' | 'config' | 'inspector';
+export type MobileDrawer = 'none' | 'config' | 'inspector' | 'database';
+export type RightPanelMode = 'inspector' | 'database' | null;
 
 export interface ViewportState {
   zoom: number;
@@ -65,6 +67,8 @@ interface DesignerState {
   pendingSlotImpact: SlotCountChangeImpact | null;
   activeModal: ActiveModal;
   mobileDrawer: MobileDrawer;
+  activeRightPanel: RightPanelMode;
+  activeSchematic: StatorSchematicRecord | null;
   statusBanner: string | null;
 
   // Initialization & Persistence
@@ -128,6 +132,9 @@ interface DesignerState {
   // Modals & Banner
   setActiveModal: (modal: ActiveModal) => void;
   setMobileDrawer: (drawer: MobileDrawer) => void;
+  toggleRightPanel: (panel: 'inspector' | 'database') => void;
+  loadSchematicFromDatabase: (schematic: StatorSchematicRecord) => void;
+  clearActiveSchematic: () => void;
   setStatusBanner: (msg: string | null) => void;
 }
 
@@ -181,6 +188,8 @@ export const useDesignerStore = create<DesignerState>((set, get) => ({
   pendingSlotImpact: null,
   activeModal: 'none',
   mobileDrawer: 'none',
+  activeRightPanel: 'inspector',
+  activeSchematic: null,
   statusBanner: null,
 
   initApp: async () => {
@@ -803,5 +812,81 @@ export const useDesignerStore = create<DesignerState>((set, get) => ({
 
   setActiveModal: (activeModal) => set({ activeModal }),
   setMobileDrawer: (mobileDrawer) => set({ mobileDrawer }),
+  toggleRightPanel: (panel) => {
+    const current = get().activeRightPanel;
+    const next = current === panel ? null : panel;
+    set({
+      activeRightPanel: next,
+      mobileDrawer: next === null ? 'none' : next,
+    });
+  },
+  loadSchematicFromDatabase: (schematic) => {
+    const cur = get().project;
+    const now = new Date().toISOString();
+    const nextSlots = generateSlots(
+      schematic.slots,
+      cur.stator.origin,
+      cur.stator.direction,
+    );
+    const slotByNumber = new Map(nextSlots.map((s) => [s.number, s]));
+
+    const nextGroups: WindingGroup[] = schematic.phases.map((p, idx) => ({
+      id: `grp_${p.key}_${idx}`,
+      name: p.label,
+      color: p.color,
+      visible: true,
+    }));
+    const groupByPhase = new Map(
+      schematic.phases.map((p, idx) => [p.key, nextGroups[idx]]),
+    );
+
+    const nextConnections: WireConnection[] = schematic.coils
+      .map((coil, idx): WireConnection | null => {
+        const fromSlot = slotByNumber.get(coil.fromSlot);
+        const toSlot = slotByNumber.get(coil.toSlot);
+        if (!fromSlot || !toSlot) return null;
+        const grp = groupByPhase.get(coil.phase);
+        return {
+          id: `conn_db_${idx}_${coil.fromSlot}_${coil.toSlot}`,
+          fromSlotId: fromSlot.id,
+          toSlotId: toSlot.id,
+          label: `${coil.fromSlot}-${coil.toSlot}`,
+          color: grp?.color ?? '#0CA3FF',
+          thickness: 1.5,
+          routingSide: 'outer',
+          connectionType: 'coil-side',
+          groupId: grp?.id ?? null,
+        };
+      })
+      .filter((c): c is WireConnection => c !== null);
+
+    const nextProject: StatorProject = {
+      ...cur,
+      name: schematic.modelName,
+      description:
+        schematic.notes ||
+        `P=${schematic.poles}, Z=${schematic.slots}, Pas=${schematic.coilPitch}, ${schematic.coupling}`,
+      updatedAt: now,
+      stator: {
+        ...cur.stator,
+        slotCount: schematic.slots,
+      },
+      slots: nextSlots,
+      groups: nextGroups.length > 0 ? nextGroups : cur.groups,
+      connections: nextConnections,
+    };
+
+    commitProjectChange(set, get, nextProject);
+    set({
+      activeSchematic: null,
+      selectedSlotIds: [],
+      selectedConnectionId: null,
+      connectSourceSlotId: null,
+      activeGroupId: nextGroups[0]?.id ?? null,
+      activeWireColor: nextGroups[0]?.color ?? cur.groups[0]?.color ?? '#0CA3FF',
+      statusBanner: `Loaded "${schematic.modelName}" onto canvas (click Undo to revert).`,
+    });
+  },
+  clearActiveSchematic: () => set({ activeSchematic: null }),
   setStatusBanner: (statusBanner) => set({ statusBanner }),
 }));

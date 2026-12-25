@@ -163,7 +163,11 @@ export function computeStatorGeometry(
   const slotArcAtBoreMm = Number(
     ((Math.PI * innerDiameterMm) / Math.max(1, config.slotCount)).toFixed(2),
   );
-  const toothWidthAtBoreMm = Number((slotArcAtBoreMm - slotWidthMm).toFixed(2));
+  // Shrink slot width proportionally when slot count is high so adjacent slots never stick together
+  const maxSafeSlotWidth = Math.max(0.6, slotArcAtBoreMm * 0.64);
+  const effectiveSlotWidthMm = Math.min(slotWidthMm, maxSafeSlotWidth);
+  const effectiveSlotOpeningMm = Math.min(slotOpeningMm, effectiveSlotWidthMm * 0.7);
+  const toothWidthAtBoreMm = Number((slotArcAtBoreMm - effectiveSlotWidthMm).toFixed(2));
 
   // Position slot cavity cleanly inside the radial wall
   const boreLipMm =
@@ -176,7 +180,7 @@ export function computeStatorGeometry(
 
   const computedSlots: ComputedSlotGeometry[] = slots.map((slot) => {
     let pathD = '';
-    const halfW = slotWidthMm / 2;
+    const halfW = effectiveSlotWidthMm / 2;
 
     if (config.type === 'standard-radial') {
       pathD = buildRoundedSlotPath(
@@ -189,8 +193,8 @@ export function computeStatorGeometry(
       );
     } else if (config.type === 'tapered-radial') {
       // Parallel-tooth trapezoidal slot widens proportionally with radius
-      const innerHalfW = Math.max(0.4, halfW * 0.78);
-      const outerHalfW = halfW * 1.22;
+      const innerHalfW = Math.max(0.3, halfW * 0.78);
+      const outerHalfW = Math.min(halfW * 1.22, (Math.PI * (rOuterSlot * 2)) / Math.max(1, config.slotCount) * 0.34);
       pathD = buildRoundedSlotPath(
         rInnerSlot,
         rOuterSlot,
@@ -200,7 +204,7 @@ export function computeStatorGeometry(
         slot.angleDeg,
       );
     } else {
-      const halfOpen = Math.min(halfW, Math.max(0.25, slotOpeningMm / 2));
+      const halfOpen = Math.min(halfW, Math.max(0.2, effectiveSlotOpeningMm / 2));
       pathD = buildSemiClosedSlotPath(
         innerRadiusMm,
         Math.min(outerRadiusMm - 0.5, innerRadiusMm + clampedDepth),
